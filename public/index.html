@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge Counter — sign at the counter, be understood</title>
+<meta name="description" content="Two-way ASL service-counter kiosk powered by Sign-Speak IRIS 5.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="brand"><span aria-hidden="true">🤟</span><div><strong>SignBridge Counter</strong><small>Sign at the counter. Be understood.</small></div></div>
+  <div class="badges"><span id="modeBadge" class="badge">Checking…</span>
+  <label>Model <select id="model" aria-label="IRIS 5 model">
+    <option value="iris.5.gaze" selected>iris.5.gaze · most accurate</option>
+    <option value="iris.5.view">iris.5.view</option>
+    <option value="iris.5.glance">iris.5.glance · faster</option>
+    <option value="iris.5.glimpse">iris.5.glimpse · fastest</option>
+  </select></label></div>
+</header>
+
+<main id="main">
+  <section class="panel signer" aria-labelledby="signerH">
+    <h1 id="signerH">1 · Deaf customer signs</h1>
+    <div class="videoWrap">
+      <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+      <div class="frameGuide" aria-hidden="true"><span>Keep head + both hands in frame · landscape · normal signing speed</span></div>
+      <div id="recDot" class="recDot" hidden>● REC <span id="recTime">0.0s</span></div>
+    </div>
+    <div class="row">
+      <button id="camBtn" class="primary">Turn on camera</button>
+      <button id="recBtn" disabled>● Record signing</button>
+      <label class="fileBtn">Upload a signing video<input id="fileInput" type="file" accept="video/*" hidden></label>
+      <button id="demoBtn">Try demo caption</button>
+    </div>
+    <p class="hint">Tip from Sign-Speak docs: conversational ASL at normal speed beats slow, over-enunciated signing. One or two sentences per clip.</p>
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <h2>Quick phrases (no camera needed)</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="panel staff" aria-labelledby="staffH">
+    <h1 id="staffH">2 · Staff sees &amp; hears it</h1>
+    <div id="caption" class="caption" aria-live="polite">Your signed message will appear here in large text.</div>
+    <div class="meta"><span id="intentBadge" class="badge alt">Intent: —</span><span id="confBadge" class="badge alt">Confidence: —</span></div>
+    <div class="row">
+      <button id="speakBtn" disabled>🔊 Speak it aloud</button>
+      <button id="confirmBtn" disabled>✓ Customer confirms this is right</button>
+      <button id="ticketBtn" disabled>🎟 Create queue ticket</button>
+    </div>
+    <p class="hint">Nothing is spoken or ticketed until the customer confirms the caption — recognition errors never silently become actions.</p>
+
+    <h2>3 · Staff replies — shown big to the customer</h2>
+    <div class="row">
+      <input id="replyInput" type="text" placeholder="Type a reply, e.g. Your appointment is confirmed for 10:00" aria-label="Staff reply">
+      <button id="replyBtn" class="primary">Show reply</button>
+      <button id="micBtn">🎙 Speak reply</button>
+    </div>
+    <div id="replyBig" class="replyBig" aria-live="polite">Staff replies appear here in extra-large text.</div>
+    <div class="row replyChips" id="replyChips"></div>
+  </section>
+
+  <section class="panel wide" aria-labelledby="logH">
+    <h1 id="logH">Conversation transcript</h1>
+    <ol id="log" class="log"></ol>
+    <div class="row">
+      <button id="exportBtn">Download transcript (.txt)</button>
+      <button id="clearBtn">Clear (privacy)</button>
+      <label class="toggle"><input type="checkbox" id="bigText"> Extra-large text</label>
+      <label class="toggle"><input type="checkbox" id="contrast"> High contrast</label>
+    </div>
+    <p class="hint">Privacy by design: video is sent only for recognition, never stored by this app; transcript lives in this tab until you clear or download it.</p>
+  </section>
+</main>
+<footer>Built for the IRIS 5 Hackathon · ASL → English via Sign-Speak IRIS 5 (<code>POST /recognize-sign</code>) · Demo mode is labelled and uses simulated captions.</footer>
+<script src="app.js"></script>
+</body>
+</html>

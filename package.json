@@ -1,0 +1,3 @@
+{"name":"signbridge-counter","version":"1.0.0","type":"module","license":"MIT",
+ "description":"Two-way ASL service-counter kiosk powered by Sign-Speak IRIS 5",
+ "scripts":{"start":"node server.mjs","test":"node test/smoke.mjs"},"engines":{"node":">=18"}}
