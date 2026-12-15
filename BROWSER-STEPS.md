@@ -11,11 +11,12 @@ Facts verified 15 Dec 2026 from sign-speak.com/hackathon: registration open thro
 3. Smoke-test live: run locally with the key, upload/record a short signing clip, confirm badge = LIVE and caption returns. Note real latency/accuracy per model (gaze vs glance) for the feedback fields + video.
 
 ## 3) Host the live demo (free tier, must stay up through 5 Jan 2027)
-- Any Node host (Render/Railway/Fly/Vercel-function equivalent): start `node server.mjs`, env `SIGN_SPEAK_API_KEY`, `PORT` from host. Verify from a phone on mobile data: camera permission needs HTTPS.
+- DONE 15 Dec: public repo https://github.com/sdwous/signbridge-counter + static DEMO at https://sdwous.github.io/signbridge-counter/ (GitHub Pages, simulated captions, labelled). Pages cannot hold a secret, so this is NOT the final LIVE prototype URL.
+- LIVE host after key activation: import the repo into Vercel (api/*.js serverless adapter included, set env SIGN_SPEAK_API_KEY in project settings, deploy) OR any Node host (Render/Railway/Fly): start `node server.mjs`, env `SIGN_SPEAK_API_KEY`, `PORT` from host. Note 15 Dec: the stored Vercel API token lost team-scope write access (403) and the system Vercel connector lists no teams, so Vercel import is a browser step unless a fresh token is connected. Verify from a phone on mobile data: camera permission needs HTTPS; badge must read LIVE.
 - Budget the 100 free minutes: demo clips 5–15 s; do NOT loop-test long videos. Watch usage in the portal.
 
 ## 4) Repo + video
-1. Push this folder to a public GitHub repo (MIT LICENSE included; `.env` gitignored). Put live URL in repo README.
+1. DONE 15 Dec: public repo pushed (MIT LICENSE, `.env` gitignored, secret scan clean). After LIVE deploy, put the LIVE URL in repo README + SUBMISSION-FIELDS.md and push.
 2. Record per VIDEO-SCRIPT.md (≤3:00) → upload YouTube/Vimeo public or unlisted → captions on.
 
 ## 5) Submit once, before 31 Dec 11:59 PM ET — checklist

@@ -14,16 +14,16 @@ Service counters assume speech. A Deaf customer collecting a prescription or che
 **Which parts are new?** (≤1000)
 Everything is new, built for this hackathon: the kiosk UI (camera recording with framing guidance, video upload, quick phrases), the server-side IRIS 5 integration and caption-region/confidence normalization, intent detection and queue-ticket routing, confirm-before-speak safety flow, staff reply in large text with speech-to-text, transcript export, and accessibility modes. No prior project was reused; only the Sign-Speak API and standard browser APIs (MediaRecorder, SpeechSynthesis/Recognition) are external.
 
-**Working prototype:** [URL hosted LIVE demo — wajib mode LIVE, bukan demo; + repo link + run steps: `SIGN_SPEAK_API_KEY=<your-key> node server.mjs`]
+**Working prototype:** [URL hosted LIVE demo — wajib mode LIVE, bukan demo; demo publik saat ini (DEMO mode, statis): https://sdwous.github.io/signbridge-counter/ — ganti dengan URL LIVE setelah API key aktif 16 Des; + repo link + run steps: `SIGN_SPEAK_API_KEY=<your-key> node server.mjs`]
 
 **Demo video:** [YouTube/Vimeo ≤3:00, public/unlisted — script di VIDEO-SCRIPT.md]
 
 **How is Sign-Speak's technology integrated?** (≤1000)
 The browser records a short signing clip (or accepts an upload) and sends base64 video to our server, which calls POST https://api.sign-speak.com/recognize-sign with the X-api-key header, request_class BLOCKING, single_recognition_mode true, a counter-context hint, and a selectable IRIS 5 model (iris.5.gaze by default; view/glance/glimpse for speed). The key never reaches the browser. We normalize the returned caption regions (text, timestamps, log-confidence converted with EXP) into a large-text caption with a confidence badge, extract the service intent, and only after customer confirmation speak it aloud and/or create a queue ticket. Demo mode with simulated captions exists for keyless evaluation and is clearly labelled in the UI; the submitted hosted demo runs live on IRIS 5.
 
-**Technical verification:** [public repo URL] — zero-dependency Node app; `npm test` smoke-tests health, demo recognition, IRIS response normalization (incl. log-confidence) and intent routing. Server logs/API usage will match the demo video's live captions.
+**Technical verification:** https://github.com/sdwous/signbridge-counter — zero-dependency Node app; `npm test` smoke-tests health, demo recognition, IRIS response normalization (incl. log-confidence) and intent routing. Server logs/API usage will match the demo video's live captions.
 
-**Code repository link:** [URL]
+**Code repository link:** https://github.com/sdwous/signbridge-counter
 
 **Product feedback — How easy was the API?** [isi SETELAH API dibuka 16 Des & benar-benar dipakai — jangan karang. Kerangka: docs jelas soal model IRIS + caption regions; …]
 **What worked well?** [dari pengalaman nyata 16 Des+: model gaze/glance, hint, confidence]

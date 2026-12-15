@@ -2,6 +2,8 @@
 
 **Sign at the counter. Be understood.** A two-way ASL service-counter kiosk for clinics, pharmacies and public-service desks, powered by **Sign-Speak IRIS 5**.
 
+**Live demo (DEMO mode until API key activation on 16 Dec 2026):** https://sdwous.github.io/signbridge-counter/ · **Repo:** https://github.com/sdwous/signbridge-counter
+
 Built for the [IRIS 5 Hackathon](https://www.sign-speak.com/hackathon) — $7,500 pool ($5,000 / $1,500 / $1,000), submit by **Thu 31 Dec 2026, 11:59 PM ET**, winners announced ~6 Jan 2027 at CES.
 
 ## The problem
@@ -32,7 +34,7 @@ Browser kiosk (camera / upload / quick phrases)
        └─ normalize caption regions (log-confidence → 0..1) + extract intent
   └─ confirm-before-speak → TTS / queue ticket / staff reply (large text / speech-to-text)
 ```
-Files: `server.mjs` (static + API proxy + intent), `public/` (kiosk UI), `test/smoke.mjs`.
+Files: `server.mjs` (static + API proxy + intent), `lib/core.mjs` (shared recognition logic), `api/` (Vercel serverless adapter for the LIVE host), `public/` (kiosk UI), `docs/` (GitHub Pages static copy of `public/`), `test/smoke.mjs`.
 Docs used: Sign-Speak RESTful ASL Recognition (payload base64, `X-api-key` header, IRIS model names, caption regions, `EXP(confidence)`).
 
 ## Honest limits
